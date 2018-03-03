@@ -1,1 +1,1 @@
-Welcome to the prometheus-plugin wiki!
+Welcome to the wikipedia of the project!
