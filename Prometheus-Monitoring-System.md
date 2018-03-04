@@ -95,3 +95,51 @@ groups:
       description: "{{ $labels.instance }} has a median request latency above 1s (current value: {{ $value }}s)"
 ```
 To manually inspect which alerts are active (pending or firing), navigate to the "Alerts" tab of your Prometheus instance. This will show you the exact label sets for which each defined alert is currently active.
+
+## Installing and configuring the Alertmanager
+The Alertmanager handles alerts sent by client applications such as the Prometheus server. It takes care of deduplicating, grouping, and routing them to the correct receiver integration such as email, PagerDuty or other external service. It also takes care of silencing and inhibition of alerts.
+
+### Installation
+The installation of the Alertmanager is similar to the Prometheus installation. [Download the latest release](https://prometheus.io/download/) of the Alertmanager for your operating system and CPU architecture. Extract it and go into the directory using the following command:
+```
+tar xvfz alertmanager-*.tar.gz
+cd alertmanager-*
+```
+It should be installed in the same directory hierarchy as Prometheus.
+
+### Configuration
+Alertmanager is configured via command-line flags and a configuration file. While the command-line flags configure immutable system parameters, the configuration file defines inhibition rules, notification routing and notification receivers. For a comprehensive overview of the configuration options, see the [Alertmanager configuration documentation](https://prometheus.io/docs/alerting/configuration/)
+
+Alertmanager can reload its configuration at runtime. If the new configuration is not well-formed, the changes will not be applied and an error is logged. A configuration reload is triggered by sending a ```SIGHUP``` to the process or sending a HTTP POST request to the ```/-/reload``` endpoint.
+
+To specify which configuration file to load, use the ```--config.file``` flag.
+```
+./alertmanager --config.file=simple.yml
+```
+The following snippet represents an example configuration:
+```
+# The root route with all parameters, which are inherited by the child
+# routes if they are not overwritten.
+route:
+  receiver: 'default-receiver'
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  group_by: [cluster, alertname]
+  # All alerts that do not match the following child routes
+  # will remain at the root node and be dispatched to 'default-receiver'.
+  routes:
+  # All alerts with service=mysql or service=cassandra
+  # are dispatched to the database pager.
+  - receiver: 'database-pager'
+    group_wait: 10s
+    match_re:
+      service: mysql|cassandra
+  # All alerts with the team=frontend label match this sub-route.
+  # They are grouped by product and environment rather than cluster
+  # and alertname.
+  - receiver: 'frontend-pager'
+    group_by: [product, environment]
+    match:
+      team: frontend
+```
