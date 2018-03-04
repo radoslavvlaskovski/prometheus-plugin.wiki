@@ -1,6 +1,6 @@
 Welcome to the wikipedia of the project!
 
-The structure of the documentation is the following:
+# Agenda
 * [Introduction](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Introduction)
 * [Prometheus Monitoring System](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Prometheus-Monitoring-System)
 
