@@ -3,6 +3,10 @@ Welcome to the wikipedia of the project!
 # Agenda
 * [Introduction](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Introduction)
 * [Prometheus Monitoring System](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Prometheus-Monitoring-System)
+* [Plugin implementation](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Plugin-implementation)
+* [Evaluation](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Evaluation)
+* [Possible Future Work](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Possible-Future-Work)
+* [Conclusions](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Conclusions)
 
 # Contributors
 * Veselin Popov
