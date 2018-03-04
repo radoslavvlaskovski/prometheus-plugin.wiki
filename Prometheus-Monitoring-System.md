@@ -33,7 +33,11 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 ```
-Check the [Prometheus configuration documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) for a complete information about the configuration options
+Check the [Prometheus configuration documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) for a complete information about the configuration options.
+
+Prometheus is configured via command-line flags and a configuration file. While the command-line flags configure immutable system parameters (such as storage locations, amount of data to keep on disk and in memory, etc.), the configuration file defines everything related to scraping jobs and their instances, as well as which rule files to load.
+
+Prometheus can reload its configuration at runtime. If the new configuration is not well-formed, the changes will not be applied. A configuration reload is triggered by sending a ```SIGHUP``` to the Prometheus process or sending a HTTP POST request to the ```/-/reload``` endpoint (when the ```--web.enable-lifecycle``` flag is enabled). This will also reload any configured rule files.
 
 ## Starting Prometheus
 To start Prometheus with your configuration file, change to the directory containing the Prometheus binary and run:
@@ -143,3 +147,21 @@ route:
     match:
       team: frontend
 ```
+## Configuring Prometheus to talk to the Alertmanager
+The following snippet represents a template for configuring the Prometheus server to communicate with the Alertmanager. It should be included in the ```prometheus.yml``` file.
+```
+# Alerting specifies settings related to the Alertmanager.
+alerting:
+  alert_relabel_configs:
+    [ - <relabel_config> ... ]
+  alertmanagers:
+    [ - <alertmanager_config> ... ]
+```
+The defined ```alert.rules``` should also be included in the configuration file of Prometheus. A template looks like the following:
+```
+# Rule files specifies a list of globs. Rules and alerts are read from
+# all matching files.
+rule_files:
+  [ - <filepath_glob> ... ]
+```
+Our particular Prometheus configuration is presented in section ... .
