@@ -5,7 +5,7 @@ Welcome to the wikipedia of the project!
 * [Prometheus Monitoring System](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Prometheus-Monitoring-System)
 * [Plugin implementation](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Plugin-implementation)
 * [Evaluation](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Evaluation)
-* [Possible Future Work](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Possible-Future-Work)
+* [Future Work](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Possible-Future-Work)
 
 # Contributors
 * Veselin Popov
