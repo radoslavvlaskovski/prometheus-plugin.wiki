@@ -1,5 +1,6 @@
 # Project structure
-[The following figure](https://github.com/radoslavvlaskovski/prometheus-plugin/blob/master/Project%20structure.jpeg) depicts the structure of the project.
+The following figure depicts the structure of the project.
+[[images/project_structure.jpeg]]
 
 ## Network Function Virtualization Orchestrator (NFVO)
 The NFVO is the main decision point in an NFV architecture. It has a complete overview over the available resources in the system. Through its reference point with the Virtualized Network Functions Manager (VNFM) it commands the allocation of the resources for the deployed Virtualized Network Functions (VNFs). For more information about Open Baton NFVO check this [Github repository](https://github.com/openbaton/NFVO).
@@ -31,6 +32,7 @@ The Open Baton FMS is an additional component of the framework, providing switch
 # Plugin
 The Prometheus Monitoring Plugin was implemented using the Open Baton Monitoring Plugin SDK. The SDK enabled this plugin to be easily integrated with Open Baton.
 
+## Programming structure
 The Prometheus Monitoring Plugin has three main classes: 
 * [The Prometheus Sender](https://github.com/radoslavvlaskovski/prometheus-plugin/blob/master/src/main/java/PrometheusSender.java)
 * [The Monitoring Agent](https://github.com/radoslavvlaskovski/prometheus-plugin/blob/master/src/main/java/PrometheusMonitoringAgent.java)
@@ -50,4 +52,20 @@ The Prometheus Sender class is the class, which connects the plugin to the Prome
 
 This class is implemented using the Open Baton [Monitoring Plugin SDK](https://github.com/openbaton/NFVO/blob/master/monitoring/src/main/java/org/openbaton/monitoring/interfaces/MonitoringPlugin.java). 
 
-Below are discussed the functions that were implemented and how they connect to the Prometheus Sender. 
+Below are discussed the functions that were implemented and how they connect to the Prometheus Sender.
+
+## Configuration files
+
+### prometheus.yml and alert.rules
+The most important configuration file is the ```prometheus.yml``` file. For this project it looks like this:
+
+[[images/prometheus-yml.png]]
+
+In this case Prometheus monitors the metrics of two jobs - itself and ```cadvisor```. The ```alert.rules``` allow the definition of alert conditions based on the Prometheus expression language. The ```alert.rules``` for this project are the following:
+
+[[images/alert-rules-2.png]]
+
+### config.yml
+Prometheus sends the alert notifications to the Alertmanager. The Alertmanager then sends them to an external service based on its ```config.yml```. In this case the external service is the developed Plugin. The configuration file of the Alertmanager is:
+
+[[images/alertmanager-config]]
