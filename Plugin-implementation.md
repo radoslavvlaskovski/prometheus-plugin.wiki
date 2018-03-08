@@ -68,4 +68,16 @@ In this case Prometheus monitors the metrics of two jobs - itself and ```cadviso
 ### config.yml
 Prometheus sends the alert notifications to the Alertmanager. The Alertmanager then sends them to an external service based on its ```config.yml```. In this case the external service is the developed Plugin. The configuration file of the Alertmanager is:
 
-[[images/alertmanager-config]]
+[[images/alertmanager-config.png]]
+
+## Docker compose files
+Docker compose is used to start the Open Baton framework and the Prometheus Monitoring System (using Docker images). The files needed to start the services are located in this [folder](https://github.com/radoslavvlaskovski/prometheus-plugin/tree/master/openbaton-compose).
+
+# Example
+The following figure shows an alerting response to the plugin from the Alertmanager. In this case the ```cadvisor``` container has been stopped and the ```service_down``` alarm has been activated. The status of the alert has been changed to ```firing```.
+
+[[images/json-prometheus.png]]
+
+The Prometheus dashboard shows the alert notification as well.
+
+[[images/alerts_1-active.png]]
