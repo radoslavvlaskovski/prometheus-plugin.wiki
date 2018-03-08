@@ -81,3 +81,11 @@ The following figure shows an alerting response to the plugin from the Alertmana
 The Prometheus dashboard shows the alert notification as well.
 
 [[images/alerts_1-active.png]]
+
+After the restart of ```cadvisor``` the status of the alert changes to ```resolved```. The following figure depicts the response of the Alertmanager to the plugin.
+
+[[images/json-prometheus-resolved.png]]
+
+And the updated Prometheus dashboard:
+
+[[images/alerts_2_0-active.png]]
