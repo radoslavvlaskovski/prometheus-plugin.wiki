@@ -21,6 +21,8 @@ Docker compose is used to start the Open Baton framework and the Prometheus Moni
 
 ### Auto Scaling Engine Integration
 
+The integration with the Auto Scaling Engine was successfully implemented only together with the Docker VNFM and the Docker driver. To test if the ASE is successfully communicating with the Prometheus Plugin the following descriptor was used: [docker iperf server](https://github.com/radoslavvlaskovski/prometheus-plugin/blob/master/openbaton-compose/descriptors/docker_ase_nsd.json). It is an iperf server in a descriptor specific for the Open Baton Docker integration. It has a "dummy" scaling policy, which if triggered means that the communication between the ASE and the Prometheus Plugin was successful. The following video shows that the communication is successful: [ASE evaulation](https://drive.google.com/file/d/1xXtwhP1bQHblAbMg9zzoDEyjLlzZGCne/view?usp=sharing).
+
 ### Fault Management System Integration
 
 Since the integration with The Fault Management System was not implemented, here only the integration with the Prometheus Alarm manager will be discussed. The following figure shows an alerting response to the plugin from the Alertmanager. In this case the ```cadvisor``` container has been stopped and the ```service_down``` alarm has been activated. The status of the alert has been changed to ```firing```.
