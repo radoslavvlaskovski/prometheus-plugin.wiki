@@ -22,6 +22,8 @@ This class is an HTTP Handler, which provides the functionality for adding a new
 ` curl -X POST -H "Content-Type: application/json" -d '{"jobName":"node", "ip":"10.120.30.10", "port":"9100"}' localhost:8010/notifications
 `
 
+Above it was already mentioned, that the node exporter launch script needs to be part of the *user-data* script. The node exporter launch script can be found [here](https://github.com/radoslavvlaskovski/prometheus-plugin/blob/master/openbaton-compose/prometheus/node_exporter_installation.sh).
+
 ### The Monitoring Agent
 
 This class is implemented using the Open Baton [Monitoring Plugin SDK](https://github.com/openbaton/NFVO/blob/master/monitoring/src/main/java/org/openbaton/monitoring/interfaces/MonitoringPlugin.java). 
