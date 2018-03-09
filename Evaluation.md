@@ -23,7 +23,7 @@ Docker compose is used to start the Open Baton framework and the Prometheus Moni
 
 ### Fault Management System Integration
 
-The following figure shows an alerting response to the plugin from the Alertmanager. In this case the ```cadvisor``` container has been stopped and the ```service_down``` alarm has been activated. The status of the alert has been changed to ```firing```.
+Since the integration with The Fault Management System was not implemented, here only the integration with the Prometheus Alarm manager will be discussed. The following figure shows an alerting response to the plugin from the Alertmanager. In this case the ```cadvisor``` container has been stopped and the ```service_down``` alarm has been activated. The status of the alert has been changed to ```firing```.
 
 [[images/json-prometheus.png]]
 
