@@ -6,7 +6,7 @@ Welcome to the wikipedia of the project!
 * [Project Structure](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Integration-into-the-Open-Baton-Framework)
 * [Plugin Implementation](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Plugin-Implementation)
 * [Evaluation](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Evaluation)
-* [Future Work](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Possible-Future-Work)
+* [Future Work](https://github.com/radoslavvlaskovski/prometheus-plugin/wiki/Future-Work)
 
 # Contributors
 * Veselin Popov
