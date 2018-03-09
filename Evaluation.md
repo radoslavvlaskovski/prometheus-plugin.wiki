@@ -19,7 +19,10 @@ Prometheus sends the alert notifications to the Alertmanager. The Alertmanager t
 ## Docker compose files
 Docker compose is used to start the Open Baton framework and the Prometheus Monitoring System (using Docker images). The files needed to start the services are located in this [folder](https://github.com/radoslavvlaskovski/prometheus-plugin/tree/master/openbaton-compose).
 
-# Example
+### Auto Scaling Engine Integration
+
+### Fault Management System Integration
+
 The following figure shows an alerting response to the plugin from the Alertmanager. In this case the ```cadvisor``` container has been stopped and the ```service_down``` alarm has been activated. The status of the alert has been changed to ```firing```.
 
 [[images/json-prometheus.png]]
@@ -35,7 +38,3 @@ After the restart of ```cadvisor``` the status of the alert changes to ```resolv
 And the updated Prometheus dashboard:
 
 [[images/alerts_2_0-active.png]]
-
-### Auto Scaling Engine Integration
-
-### Fault Management System Integration
