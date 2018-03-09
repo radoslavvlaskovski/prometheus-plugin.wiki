@@ -21,4 +21,6 @@ The Prometheus Sender class is the class, which connects the plugin to the Prome
 
 This class is implemented using the Open Baton [Monitoring Plugin SDK](https://github.com/openbaton/NFVO/blob/master/monitoring/src/main/java/org/openbaton/monitoring/interfaces/MonitoringPlugin.java). 
 
-Below are discussed the functions that were implemented and how they connect to the Prometheus Sender.
+The only fully implemented function is Querying a PM job. The work done on other functions will be discussed in the Future Work section.
+
+The **Query PM Job** function is used by the Auto Scaling Engine for retrieving information for metrics of Virtual Network Function Components. The Inputs are a list of host names, a list of metrics and a period. The metrics and period are passed directly to the Prometheus Sender and are used as explained above. The Prometheus Sender returns a list of the result for each metric and for each host currently monitored by the Prometheus Server. Therefore the function itself filters out only the hosts that are of interest to the Auto Scaling Engine and returns the information as a list of the class [Item](https://github.com/openbaton/NFVO/blob/master/catalogue/src/main/java/org/openbaton/catalogue/nfvo/Item.java), which is used in the Auto Scaling Engine. 
