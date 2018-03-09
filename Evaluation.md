@@ -1,8 +1,8 @@
-The goal of creating this Monitoring Plugin is to integrate it with the Open Baton Framework in such a way, that it can be used together with the Open Baton Auto Scaling Engine and Fault Management System. Therefore it makes sense to divide the Evaluation in two parts - one for each component mentioned above. 
+The goal of creating this Monitoring Plugin is to integrate it with the Open Baton Framework in such a way, that it can be used together with the Open Baton Auto Scaling Engine and Fault Management System. Therefore it makes sense to divide the Evaluation in two parts - one for each component mentioned above. Before that the setup will be introduced.
 
-## Configuration files
+## Prometheus setup
 
-### prometheus.yml and alert.rules
+### Configuration files
 The most important configuration file is the ```prometheus.yml``` file. For this project it looks like this:
 
 [[images/prometheus-yml.png]]
@@ -16,7 +16,7 @@ Prometheus sends the alert notifications to the Alertmanager. The Alertmanager t
 
 [[images/alertmanager-config.png]]
 
-## Docker compose files
+### Docker-Compose setup
 Docker compose is used to start the Open Baton framework and the Prometheus Monitoring System (using Docker images). The files needed to start the services are located in this [folder](https://github.com/radoslavvlaskovski/prometheus-plugin/tree/master/openbaton-compose).
 
 ### Auto Scaling Engine Integration
